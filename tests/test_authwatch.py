@@ -31,6 +31,11 @@ class Tests(unittest.TestCase):
     def test_clean_login_not_flagged(self):
         self.assertFalse(any(x["ip"] == "192.0.2.5" for x in self.alerts()))
 
+    def test_few_typos_then_success_is_not_compromise(self):
+        lines = [f"Dec 18 03:0{m}:00 h sshd[1]: Failed password for ali from 192.0.2.7 port 1 ssh2" for m in range(3)]
+        lines.append("Dec 18 03:04:00 h sshd[1]: Accepted password for ali from 192.0.2.7 port 1 ssh2")
+        self.assertEqual(a.detect(a.parse(lines, 2026)), [])
+
     def test_window_matters(self):
         lines = [f"Dec 18 03:{m:02d}:00 h sshd[1]: Failed password for root from 1.2.3.4 port 1 ssh2" for m in range(0, 50, 10)]
         self.assertEqual(a.detect(a.parse(lines, 2026), threshold=5, window_min=10), [])

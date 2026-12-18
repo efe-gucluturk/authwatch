@@ -18,7 +18,7 @@ Syslog satırlarında yıl olmadığı için `--year` verilir (varsayılan: bu y
 
 | Tür | Anlamı |
 |---|---|
-| COMPROMISE | Bir IP çok başarısız denedi, sonra giriş yaptı: hemen incele |
+| COMPROMISE | Bir IP eşik kadar (varsayılan 5) başarısız denedi, sonra giriş yaptı: hemen incele (1-2 yazım hatası uyarı vermez) |
 | BRUTE-FORCE | Aynı IP pencere içinde eşik kadar başarısız denedi |
 | SPRAY | Aynı IP çok sayıda farklı kullanıcıyı denedi |
 

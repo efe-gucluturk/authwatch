@@ -83,7 +83,7 @@ def detect(events: list[Event], threshold: int = 5, window_min: int = 10, spray_
         for e in evs:
             if e.ok:
                 prior = [f for f in fails if f.when <= e.when and e.when - f.when <= window * 6]
-                if len(prior) >= max(3, threshold // 2):
+                if len(prior) >= threshold:
                     alerts.append({"type": "compromise", "ip": ip, "count": len(prior), "first": prior[0].when,
                                    "last": e.when, "user": e.user})
                     break
